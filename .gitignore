@@ -1,0 +1,49 @@
+# .NET build and test output
+[Bb]in/
+[Oo]bj/
+artifacts/
+publish/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+*.binlog
+
+# Runtime data and crash dumps
+App_Data/
+core
+core.[0-9]*
+*.dmp
+*.mdmp
+*.dump
+*.log
+logs/
+
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+secrets.json
+appsettings.Local.json
+appsettings.*.Local.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.pubxml
+*.pubxml.user
+http-client.private.env.json
+
+# Editor and OS files
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+*.swp
+.DS_Store
+Thumbs.db

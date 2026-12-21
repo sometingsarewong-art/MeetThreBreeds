@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kindred Dogs · Breed directory</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+<header><strong>🐾 Kindred Dogs</strong><button id="add">＋ List your dog</button></header>
+<main>
+<section>
+<small>BREED DIRECTORY</small>
+<h1>Meet the breeds.</h1>
+<p>Explore dog breeds and connect with owners interested in responsible breeding.</p>
+</section>
+<nav><button id="browse" aria-pressed="true">Breeds</button><button id="owners" aria-pressed="false">Owner listings</button></nav>
+<div class="filters"><input id="search" type="search" placeholder="Search breeds" aria-label="Search directory"><select id="filter" aria-label="Filter directory"></select></div>
+<p id="status" role="status">Loading directory…</p>
+<div id="grid"></div>
+<aside><b>Before you connect</b><p>Listings are self-reported. Review both dogs’ health records and pedigrees with a veterinarian. Age and breed alone cannot establish suitability.</p>
+<a href="https://ofa.org/chic-programs/">OFA health screening guidance ↗</a></aside>
+</main>
+<footer>Breed information from the <a href="https://www.akc.org/dog-breeds/">American Kennel Club</a> · Illustrative photos via <a href="https://dog.ceo/dog-api/">Dog CEO</a></footer>
+<dialog><button id="close" aria-label="Close">×</button>
+<form>
+<h2>List your dog</h2>
+<label>Breed<select name="breed" required></select></label>
+<label>Dog’s name<input name="name" maxlength="40" required></label>
+<div class="filters"><label>Sex<select name="sex"><option>Female</option><option>Male</option></select></label>
+<label>Age in years (2+)<input type="number" min="2" max="30" name="age" required></label></div>
+<label>City or region<input name="city" maxlength="60" required></label>
+<label>Temperament and screening history<textarea name="notes" maxlength="400" required placeholder="Include any pending tests. Omit private details."></textarea></label>
+<label>Public contact email<input type="email" name="email" maxlength="200" required></label>
+<label><input type="checkbox" required name="publishEmail"> I own this dog and agree to publish these details, including my email, publicly.</label>
+<p role="alert" id="error"></p><button>Publish listing</button>
+</form>
+<div id="receipt" hidden><h2>Listing published</h2>Save this private removal code now. You’ll need it to delete your listing.<p><code></code></p></div>
+</dialog>
+</html>
