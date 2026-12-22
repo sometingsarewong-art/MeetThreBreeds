@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # An optional first argument overrides the local Docker URL.
-base_url="${1:-http://localhost:8080}"
+base_url="${1:-http://127.0.0.1:8080}"
 base_url="${base_url%/}"
 
 # Docker can start the container before ASP.NET Core is listening.
