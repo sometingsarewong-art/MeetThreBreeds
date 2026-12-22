@@ -2,6 +2,24 @@ const $ = selector => document.querySelector(selector);
 const form = $('form'), dialog = $('dialog'), filter = $('#filter'), search = $('#search');
 let breeds = [], listings = [], ownerView = false;
 
+const themeButton = $('#theme');
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const root = document.documentElement;
+
+function updateThemeButton() {
+    const dark = root.style.colorScheme ? root.style.colorScheme === 'dark' : systemDark.matches;
+    themeButton.setAttribute('aria-pressed', String(dark));
+}
+
+themeButton.onclick = () => {
+    const theme = themeButton.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+    root.style.colorScheme = theme;
+    updateThemeButton();
+    try { localStorage.setItem('theme', theme); } catch { /* Keep the choice for this page. */ }
+};
+systemDark.addEventListener('change', updateThemeButton);
+updateThemeButton();
+
 function element(parent, tag, content) {
     const child = document.createElement(tag);
     child.textContent = content;
