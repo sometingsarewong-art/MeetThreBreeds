@@ -1,0 +1,10 @@
+# Only send application inputs to the Docker builder.
+**
+!MyApi.csproj
+!Program.cs
+!Controllers/
+!Controllers/**/*.cs
+!appsettings.json
+!appsettings.Development.json
+!wwwroot/
+!wwwroot/**
