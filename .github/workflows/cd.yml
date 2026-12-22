@@ -8,6 +8,8 @@ permissions:
   contents: read
   packages: write
 
+concurrency: myapi-cd-main
+
 env:
   IMAGE: ghcr.io/sometingsarewong-art/myapi:${{ github.sha }}
 
@@ -32,3 +34,32 @@ jobs:
 
       - name: Verify published image
         run: docker buildx imagetools inspect "$IMAGE"
+
+      - name: Check out GitOps repository
+        uses: actions/checkout@v4
+        with:
+          repository: sometingsarewong-art/MeetTheBreedsInfra
+          ref: main
+          token: ${{ secrets.GITOPS_TOKEN }}
+          path: gitops
+
+      - name: Update MyApi deployment image
+        working-directory: gitops
+        run: |
+          manifest=manifests/deployment.yaml
+          yq -e '.spec.template.spec.containers[] | select(.name == "myapi")' "$manifest" > /dev/null
+          yq -i '(.spec.template.spec.containers[] | select(.name == "myapi").image) = strenv(IMAGE)' "$manifest"
+
+      - name: Commit and push the new image tag
+        working-directory: gitops
+        run: |
+          git add manifests/deployment.yaml
+          if git diff --cached --quiet; then
+            echo "Deployment already uses $IMAGE"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Deploy MyApi $GITHUB_SHA"
+          git push origin HEAD:main
