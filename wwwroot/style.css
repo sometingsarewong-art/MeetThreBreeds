@@ -43,3 +43,9 @@ label :is(select,input:not([type=checkbox]),textarea){width:100%;display:block;p
     header{gap:6px}
     #add{font-size:14px;padding:10px}
 }
+#sort{min-width:155px}
+@media(max-width:680px){
+    main>.filters{flex-wrap:wrap;gap:8px}
+    #search{flex-basis:100%}
+    #filter,#sort{min-width:0;padding-inline:8px}
+}

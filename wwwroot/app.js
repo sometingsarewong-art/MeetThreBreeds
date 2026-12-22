@@ -1,5 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const form = $('form'), dialog = $('dialog'), filter = $('#filter'), search = $('#search');
+const sort = $('#sort');
 let breeds = [], listings = [], ownerView = false;
 
 const themeButton = $('#theme');
@@ -85,6 +86,13 @@ function render() {
             };
         }
     }
+    if (sort.value !== 'default') {
+        const direction = sort.value === 'asc' ? 1 : -1;
+        const name = card => card.querySelector('h2').textContent;
+        const cards = [...grid.children];
+        cards.sort((a, b) => direction * name(a).localeCompare(name(b), 'en', { sensitivity: 'base' }));
+        grid.append(...cards);
+    }
     const count = grid.childElementCount;
     $('#status').textContent = count ? count + (ownerView ? ' listing' : ' breed') + (count === 1 ? '' : 's')
         : ownerView ? 'No matching listings. Try another search or list your dog.' : 'No matching breeds.';
@@ -161,7 +169,7 @@ async function load() {
         $('#add').disabled = false;
         $('#owners').onclick = () => switchView(true);
         $('#browse').onclick = () => switchView(false);
-        search.oninput = filter.onchange = render;
+        search.oninput = filter.onchange = sort.onchange = render;
         switchView(false);
     } catch (error) {
         $('#status').textContent = error instanceof RateLimitError ? error.message : 'Directory unavailable. Reload to try again.';
