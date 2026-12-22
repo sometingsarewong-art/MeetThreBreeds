@@ -19,7 +19,7 @@ public record Entry(Listing Listing, string RemovalHash);
 
 [ApiController]
 [Route("api")]
-public class DirectoryController(ListingStore store) : ControllerBase
+public class DirectoryController(IListingStore store) : ControllerBase
 {
 	private static readonly Breed[] Breeds =
 	[
@@ -60,7 +60,7 @@ public class DirectoryController(ListingStore store) : ControllerBase
 }
 
 // Single-process storage outside the public web root.
-public class ListingStore(IWebHostEnvironment environment)
+public class ListingStore(IWebHostEnvironment environment) : IListingStore
 {
 	private readonly string file = Path.Combine(environment.ContentRootPath, "App_Data", "listings.json");
 	private readonly object gate = new();
