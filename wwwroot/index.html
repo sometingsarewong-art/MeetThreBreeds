@@ -26,7 +26,12 @@
 <p>Explore dog breeds and connect with owners interested in responsible breeding.</p>
 </section>
 <nav><button id="browse" aria-pressed="true">Breeds</button><button id="owners" aria-pressed="false">Owner listings</button></nav>
-<div class="filters"><input id="search" type="search" placeholder="Search breeds" aria-label="Search directory"><select id="filter" aria-label="Filter directory"></select></div>
+<div class="filters"><input id="search" type="search" placeholder="Search breeds" aria-label="Search directory"><select id="filter" aria-label="Filter directory"></select>
+<select id="sort" aria-label="Sort by name">
+    <option value="default">Default order</option>
+    <option value="asc">Name A–Z</option>
+    <option value="desc">Name Z–A</option>
+</select></div>
 <p id="status" role="status">Loading directory…</p>
 <div id="grid"></div>
 <aside><b>Before you connect</b><p>Listings are self-reported. Review both dogs’ health records and pedigrees with a veterinarian. Age and breed alone cannot establish suitability.</p>
