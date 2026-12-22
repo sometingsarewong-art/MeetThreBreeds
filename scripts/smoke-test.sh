@@ -7,7 +7,7 @@ base_url="${base_url%/}"
 
 # Docker can start the container before ASP.NET Core is listening.
 echo "Waiting for $base_url to become ready..."
-curl -fsS --retry 10 --retry-delay 2 --retry-connrefused \
+curl -fsSv --retry 10 --retry-delay 2 --retry-connrefused \
 	--max-time 5 --output /dev/null "$base_url/"
 
 # Check each route for exactly HTTP 200, including the homepage.
